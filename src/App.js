@@ -1,7 +1,26 @@
 import React from 'react';
 import './App.css';
 
+// Import images (place them in src/images/)
+import networkDiagram from './Images/undraw_connected-world_anke.png';
+import threatActor from './Images/undraw_firewall_cfej.png';
+import attackVector from './Images/undraw_hacker-mind_j91b.png';
+
 function App() {
+  const attackPhases = [
+    {phase: 'Initial Access', activity: 'Spearphishing emails sent to engineers', tool: 'Hawkeye Loader', impact: 'Macro executed; initial access to corporate network', severity: 'High'},
+    {phase: 'Execution', activity: 'Payload downloaded and executed', tool: 'TalonStrike Loader', impact: 'Remote command execution; persistence established', severity: 'High'},
+    {phase: 'Credential Harvesting', activity: 'Credentials dumped from memory', tool: 'SableKey', impact: 'Domain admin accounts obtained; lateral movement enabled', severity: 'High'},
+    {phase: 'Internal Reconnaissance', activity: 'Network scanning, ICS/OT topology mapping', tool: 'Internal scripts', impact: 'Potential targets identified; ICS endpoints enumerated', severity: 'Medium'},
+    {phase: 'Persistence', activity: 'Scheduled tasks, new accounts created', tool: 'TalonStrike', impact: 'Malware survives reboots; maintains network presence', severity: 'Medium'},
+    {phase: 'Lateral Movement', activity: 'Movement from IT to OT networks', tool: 'Remote admin tools', impact: 'Access to jump hosts and substation servers', severity: 'High'},
+    {phase: 'Manipulation of Control', activity: 'Changes to PLC processes and historian data', tool: 'TalonStrike', impact: 'Voltage fluctuations observed; temporary operational impact', severity: 'Critical'},
+    {phase: 'Exfiltration', activity: 'Transfer of operational manuals and schematics', tool: 'Encrypted C2 traffic', impact: 'Sensitive data exfiltrated without triggering alarms', severity: 'High'},
+    {phase: 'Defense Evasion', activity: 'Deletion of logs and temporary files', tool: 'TalonStrike', impact: 'Malware presence partially concealed from monitoring tools', severity: 'Medium'},
+    {phase: 'Attempted Disruption', activity: 'Staged destructive payload on SCADA servers', tool: 'BlackIce Wiper', impact: 'Blocked by automated safety interlocks; no permanent damage', severity: 'Critical'},
+    {phase: 'Containment & Recovery', activity: 'Incident response isolation and cleanup', tool: 'IR Toolset', impact: 'Malware eradicated; forensic data collected', severity: 'Low'}
+  ];
+
   return (
     <div className="App">
       <header className="header">
@@ -12,6 +31,7 @@ function App() {
       {/* Executive Summary */}
       <section className="section">
         <h3>Executive Summary</h3>
+        <img src={networkDiagram} alt="Network Diagram" className="section-image" />
         <p>
           Between February 14, 2025 and March 5, 2025, NorthRiver Energy Corporation
           experienced a coordinated cyberattack, dubbed <strong>Operation Iron Talon</strong>.
@@ -28,6 +48,7 @@ function App() {
       {/* Threat Actor Profile */}
       <section className="section">
         <h3>Threat Actor Profile</h3>
+        <img src={threatActor} alt="Threat Actor" className="section-image" />
         <p>
           The threat actor is suspected state-aligned, active since 2017, targeting critical energy infrastructure.
           Tools observed include Hawkeye Loader, TalonStrike, and SableKey for credential harvesting. 
@@ -43,7 +64,8 @@ function App() {
       {/* Attack Timeline */}
       <section className="section">
         <h3>Attack Timeline</h3>
-        <table>
+        <img src={attackVector} alt="Attack Vector" className="section-image" />
+        <table className="timeline-table">
           <thead>
             <tr>
               <th>Date</th>
@@ -51,38 +73,14 @@ function App() {
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td>Feb 14, 2025</td>
-              <td>Spearphishing emails with macro-enabled attachments sent to engineers.</td>
-            </tr>
-            <tr>
-              <td>Feb 15, 2025</td>
-              <td>Loader executed; initial credentials harvested; lateral movement into corporate network initiated.</td>
-            </tr>
-            <tr>
-              <td>Feb 16, 2025</td>
-              <td>Internal reconnaissance: mapping ICS subnet and historian systems.</td>
-            </tr>
-            <tr>
-              <td>Feb 17, 2025</td>
-              <td>Domain controller compromised; Kerberos tickets dumped; accounts escalated to admin level.</td>
-            </tr>
-            <tr>
-              <td>Feb 18-19, 2025</td>
-              <td>Lateral movement into ICS jump hosts; exfiltration of operational manuals and schematics initiated.</td>
-            </tr>
-            <tr>
-              <td>Feb 20, 2025</td>
-              <td>ICS process variables manipulated; minor voltage fluctuations detected.</td>
-            </tr>
-            <tr>
-              <td>Feb 25, 2025</td>
-              <td>Destructive payload staged on SCADA servers; blocked by automated safety interlocks.</td>
-            </tr>
-            <tr>
-              <td>Mar 5, 2025</td>
-              <td>Incident contained; forensic analysis initiated; malware fully eradicated.</td>
-            </tr>
+            <tr><td>Feb 14, 2025</td><td>Spearphishing emails with macro-enabled attachments sent to engineers.</td></tr>
+            <tr><td>Feb 15, 2025</td><td>Loader executed; initial credentials harvested; lateral movement into corporate network initiated.</td></tr>
+            <tr><td>Feb 16, 2025</td><td>Internal reconnaissance: mapping ICS subnet and historian systems.</td></tr>
+            <tr><td>Feb 17, 2025</td><td>Domain controller compromised; Kerberos tickets dumped; accounts escalated to admin level.</td></tr>
+            <tr><td>Feb 18-19, 2025</td><td>Lateral movement into ICS jump hosts; exfiltration of operational manuals and schematics initiated.</td></tr>
+            <tr><td>Feb 20, 2025</td><td>ICS process variables manipulated; minor voltage fluctuations detected.</td></tr>
+            <tr><td>Feb 25, 2025</td><td>Destructive payload staged on SCADA servers; blocked by automated safety interlocks.</td></tr>
+            <tr><td>Mar 5, 2025</td><td>Incident contained; forensic analysis initiated; malware fully eradicated.</td></tr>
           </tbody>
         </table>
       </section>
@@ -90,82 +88,28 @@ function App() {
       {/* Attack Phases Table */}
       <section className="section">
         <h3>Attack Phases & Observed Activity</h3>
-        <table>
+        <table className="phase-table">
           <thead>
             <tr>
               <th>Phase</th>
               <th>Activity Summary</th>
-              <th>Malware/Tool Used</th>
+              <th>Tool Used</th>
               <th>Observed Outcome / Impact</th>
+              <th>Severity</th>
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td>Initial Access</td>
-              <td>Spearphishing emails sent to engineers</td>
-              <td>Hawkeye Loader</td>
-              <td>Macro executed; initial access to corporate network</td>
-            </tr>
-            <tr>
-              <td>Execution</td>
-              <td>Payload downloaded and executed</td>
-              <td>TalonStrike Loader</td>
-              <td>Remote command execution; persistence established</td>
-            </tr>
-            <tr>
-              <td>Credential Harvesting</td>
-              <td>Credentials dumped from memory</td>
-              <td>SableKey</td>
-              <td>Domain admin accounts obtained; lateral movement enabled</td>
-            </tr>
-            <tr>
-              <td>Internal Reconnaissance</td>
-              <td>Network scanning, ICS/OT topology mapping</td>
-              <td>Internal scripts</td>
-              <td>Potential targets identified; ICS endpoints enumerated</td>
-            </tr>
-            <tr>
-              <td>Persistence</td>
-              <td>Scheduled tasks, new accounts created</td>
-              <td>TalonStrike</td>
-              <td>Malware survives reboots; maintains network presence</td>
-            </tr>
-            <tr>
-              <td>Lateral Movement</td>
-              <td>Movement from IT to OT networks</td>
-              <td>Remote admin tools</td>
-              <td>Access to jump hosts and substation servers</td>
-            </tr>
-            <tr>
-              <td>Manipulation of Control</td>
-              <td>Changes to PLC processes and historian data</td>
-              <td>TalonStrike</td>
-              <td>Voltage fluctuations observed; temporary operational impact</td>
-            </tr>
-            <tr>
-              <td>Exfiltration</td>
-              <td>Transfer of operational manuals and schematics</td>
-              <td>Encrypted C2 traffic</td>
-              <td>Sensitive data exfiltrated without triggering alarms</td>
-            </tr>
-            <tr>
-              <td>Defense Evasion</td>
-              <td>Deletion of logs and temporary files</td>
-              <td>TalonStrike</td>
-              <td>Malware presence partially concealed from monitoring tools</td>
-            </tr>
-            <tr>
-              <td>Attempted Disruption</td>
-              <td>Staged destructive payload on SCADA servers</td>
-              <td>BlackIce Wiper</td>
-              <td>Blocked by automated safety interlocks; no permanent damage</td>
-            </tr>
-            <tr>
-              <td>Containment & Recovery</td>
-              <td>Incident response isolation and cleanup</td>
-              <td>IR Toolset</td>
-              <td>Malware eradicated; forensic data collected</td>
-            </tr>
+            {attackPhases.map((item, index) => (
+              <tr key={index} className="phase-row">
+                <td>{item.phase}</td>
+                <td>{item.activity}</td>
+                <td>{item.tool}</td>
+                <td>{item.impact}</td>
+                <td>
+                  <span className={`badge ${item.severity.toLowerCase()}`}>{item.severity}</span>
+                </td>
+              </tr>
+            ))}
           </tbody>
         </table>
       </section>
@@ -173,7 +117,7 @@ function App() {
       {/* Indicators of Compromise */}
       <section className="section">
         <h3>Indicators of Compromise (IOCs)</h3>
-        <table>
+        <table className="ioc-table">
           <thead>
             <tr>
               <th>Type</th>
@@ -181,22 +125,10 @@ function App() {
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td>Domain</td>
-              <td>nriver-support.com, balticturbines.net, energyupdates.org, icssafety.net</td>
-            </tr>
-            <tr>
-              <td>IP Address</td>
-              <td>185.231.45.92, 92.45.118.201, 203.77.122.14, 198.51.100.45</td>
-            </tr>
-            <tr>
-              <td>File Hash (SHA256)</td>
-              <td>3a2f8f3f..., 98b6f0c4..., 7c1b2e3f..., 4b9d8f7c...</td>
-            </tr>
-            <tr>
-              <td>Email</td>
-              <td>maintenance@northriver.com, support@balticturbines.net</td>
-            </tr>
+            <tr><td>Domain</td><td>nriver-support.com, balticturbines.net, energyupdates.org, icssafety.net</td></tr>
+            <tr><td>IP Address</td><td>185.231.45.92, 92.45.118.201, 203.77.122.14, 198.51.100.45</td></tr>
+            <tr><td>File Hash (SHA256)</td><td>3a2f8f3f..., 98b6f0c4..., 7c1b2e3f..., 4b9d8f7c...</td></tr>
+            <tr><td>Email</td><td>maintenance@northriver.com, support@balticturbines.net</td></tr>
           </tbody>
         </table>
       </section>
@@ -213,20 +145,6 @@ function App() {
           Critical OT systems remained largely protected due to automated interlocks and monitoring.
           No permanent physical damage was recorded, but recovery required extensive forensic analysis
           and credential rotation across IT and OT environments.
-        </p>
-      </section>
-
-      {/* Post-Incident Analysis */}
-      <section className="section">
-        <h3>Post-Incident Analysis</h3>
-        <p>
-          Analysis revealed the attacker used timing, legitimate credentials, and encrypted channels
-          to evade detection. Indicators suggest prior reconnaissance, including targeted social engineering
-          and careful monitoring of internal maintenance schedules. 
-        </p>
-        <p>
-          Recommendations include enhanced network segmentation, implementation of anomaly-based monitoring
-          on OT systems, and continuous employee awareness campaigns to prevent similar phishing-based intrusions.
         </p>
       </section>
 
